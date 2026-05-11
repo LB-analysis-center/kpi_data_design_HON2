@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Royal Paper KPI Data Design</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#f3f5f9;
+  color:#1e293b;
+  padding:24px;
+}
+
+.container{
+  max-width:1400px;
+  margin:auto;
+}
+
+.page-title{
+  margin-bottom:24px;
+}
+
+.page-title h1{
+  font-size:32px;
+  font-weight:700;
+}
+
+.page-title p{
+  color:#64748b;
+  margin-top:6px;
+}
+
+.top-summary{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-bottom:28px;
+}
+
+.summary-card{
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+
+.summary-card h3{
+  font-size:14px;
+  color:#64748b;
+  margin-bottom:10px;
+}
+
+.summary-card .value{
+  font-size:32px;
+  font-weight:700;
+}
+
+.department{
+  margin-bottom:22px;
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+
+.dept-header{
+  padding:18px 22px;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.dept-title{
+  font-size:20px;
+  font-weight:700;
+}
+
+.badges{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.badge{
+  background:rgba(255,255,255,.18);
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.sales{
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+}
+
+.production{
+  background:linear-gradient(135deg,#15803d,#166534);
+}
+
+.qa{
+  background:linear-gradient(135deg,#c2410c,#9a3412);
+}
+
+.purchase{
+  background:linear-gradient(135deg,#7e22ce,#6b21a8);
+}
+
+.hr{
+  background:linear-gradient(135deg,#0891b2,#0e7490);
+}
+
+.it{
+  background:linear-gradient(135deg,#374151,#111827);
+}
+
+.table-wrapper{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  background:#f8fafc;
+  padding:14px;
+  text-align:left;
+  font-size:13px;
+  color:#475569;
+  border-bottom:1px solid #e2e8f0;
+}
+
+td{
+  padding:16px 14px;
+  border-bottom:1px solid #edf2f7;
+  vertical-align:top;
+}
+
+tr:hover{
+  background:#fafafa;
+}
+
+.kpi-name{
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.target{
+  font-size:12px;
+  color:#64748b;
+}
+
+.fields{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.field{
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:12px;
+  font-family:monospace;
+  font-weight:600;
+}
+
+.field.id{
+  background:#f3e8ff;
+  color:#7e22ce;
+}
+
+.field.date{
+  background:#fff7ed;
+  color:#c2410c;
+}
+
+.field.num{
+  background:#ecfdf5;
+  color:#15803d;
+}
+
+.field.text{
+  background:#eff6ff;
+  color:#2563eb;
+}
+
+.formula{
+  background:#f8fafc;
+  border-left:4px solid #cbd5e1;
+  padding:12px;
+  border-radius:8px;
+  font-family:monospace;
+  font-size:12px;
+  color:#334155;
+}
+
+.note{
+  margin-top:8px;
+  color:#64748b;
+  font-size:12px;
+}
+
+.footer{
+  margin-top:24px;
+  background:#fff;
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:12px;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+}
+
+@media(max-width:768px){
+
+  .dept-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .page-title h1{
+    font-size:24px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="page-title">
+    <h1>📊 Royal Paper KPI Data Design</h1>
+    <p>
+      KPI Structure สำหรับ ISO 9001, HON ERP Integration และ Management Dashboard
+    </p>
+  </div>
+
+  <div class="top-summary">
+
+    <div class="summary-card">
+      <h3>Total KPI</h3>
+      <div class="value">16</div>
+    </div>
+
+    <div class="summary-card">
+      <h3>Departments</h3>
+      <div class="value">6</div>
+    </div>
+
+    <div class="summary-card">
+      <h3>ERP Integration</h3>
+      <div class="value">80%</div>
+    </div>
+
+    <div class="summary-card">
+      <h3>ISO Ready</h3>
+      <div class="value">YES</div>
+    </div>
+
+  </div>
+
+  <!-- SALES -->
+  <section class="department">
+
+    <div class="dept-header sales">
+      <div class="dept-title">📈 Sales Department</div>
+
+      <div class="badges">
+        <div class="badge">5 KPI</div>
+        <div class="badge">sales_transactions.csv</div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th width="20%">KPI</th>
+            <th width="40%">Required Fields</th>
+            <th width="40%">Formula Logic</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>
+              <div class="kpi-name">Sales Revenue</div>
+              <div class="target">Target ≥ 8M / Month</div>
+            </td>
+
+            <td>
+              <div class="fields">
+                <span class="field id">invoice_id</span>
+                <span class="field date">invoice_date</span>
+                <span class="field id">customer_id</span>
+                <span class="field num">net_amount</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="formula">
+                SUM(net_amount) GROUP BY MONTH(invoice_date)
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="kpi-name">Gross Margin</div>
+              <div class="target">Target ≥ 25%</div>
+            </td>
+
+            <td>
+              <div class="fields">
+                <span class="field id">job_id</span>
+                <span class="field num">revenue</span>
+                <span class="field num">direct_cost</span>
+                <span class="field date">job_close_date</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="formula">
+                (SUM(revenue)-SUM(direct_cost))/SUM(revenue)*100
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- HR -->
+  <section class="department">
+
+    <div class="dept-header hr">
+      <div class="dept-title">👥 Human Resource</div>
+
+      <div class="badges">
+        <div class="badge">1 KPI</div>
+        <div class="badge">Manual + HR System</div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th width="20%">KPI</th>
+            <th width="40%">Required Fields</th>
+            <th width="40%">Formula Logic</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>
+              <div class="kpi-name">Skill Coverage</div>
+              <div class="target">Target ≥ 90%</div>
+            </td>
+
+            <td>
+              <div class="fields">
+                <span class="field id">employee_id</span>
+                <span class="field id">skill_id</span>
+                <span class="field num">has_skill</span>
+                <span class="field date">assessed_date</span>
+              </div>
+
+              <div class="note">
+                HON ERP ยังไม่รองรับ Competency Assessment โดยตรง
+              </div>
+            </td>
+
+            <td>
+              <div class="formula">
+                SUM(has_skill) / COUNT(required_skill) × 100
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- IT -->
+  <section class="department">
+
+    <div class="dept-header it">
+      <div class="dept-title">💻 IT Department</div>
+
+      <div class="badges">
+        <div class="badge">2 KPI</div>
+        <div class="badge">Monitoring System</div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th width="20%">KPI</th>
+            <th width="40%">Required Fields</th>
+            <th width="40%">Formula Logic</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>
+              <div class="kpi-name">ERP Uptime</div>
+              <div class="target">Target ≥ 99.5%</div>
+            </td>
+
+            <td>
+              <div class="fields">
+                <span class="field date">log_date</span>
+                <span class="field num">planned_hrs</span>
+                <span class="field num">downtime_mins</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="formula">
+                (planned_hrs - downtime_mins) / planned_hrs × 100
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <div class="footer">
+
+    <h3>🎨 Field Type Legend</h3>
+
+    <div class="legend">
+
+      <div class="legend-item">
+        <span class="field id">ID</span>
+        <span>Primary Key / Reference</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="field date">DATE</span>
+        <span>Date / Time</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="field num">NUMBER</span>
+        <span>Numeric Value</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="field text">TEXT</span>
+        <span>Category / Description</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
